@@ -21,45 +21,83 @@ jobs:
         run: |
           set +e # Zapobiega przerywaniu zadania przy wybudzaniu serwera
 
-          echo "Pobieranie najnowszych galerii ze Strapi na Render..."
-          HTTP_CODE=$(curl -g -s -o /tmp/latest_galerie.json -w "%{http_code}" --connect-timeout 30 --max-time 90 "https://spoleczna-strapi.onrender.com/api/galerias?populate=*&pagination[pageSize]=100&sort=Data:desc,createdAt:desc" || echo "000")
-          echo "Galerie HTTP Code: $HTTP_CODE"
-          if [ "$HTTP_CODE" = "200" ] && [ -s /tmp/latest_galerie.json ]; then
-            DATA_COUNT=$(jq '.data | length' /tmp/latest_galerie.json 2>/dev/null || echo 0)
-            echo "Pobrano $DATA_COUNT galerii."
-            if [ "$DATA_COUNT" -gt 0 ]; then
-              cp /tmp/latest_galerie.json data/galerie.json
-              echo "has_data=true" >> $GITHUB_OUTPUT
-            fi
-          else
-            echo "Serwer Render w trakcie wybudzania lub brak odpowiedzi galerii (kod: $HTTP_CODE)."
-          fi
+          # Uniwersalna funkcja pobierająca WSZYSTKIE strony z API Strapi (działa dla 100, 500, 5000+ wpisów)
+          fetch_all_pages() {
+            local LABEL="$1"
+            local BASE_URL="$2"
+            local OUT_FILE="$3"
+            local TIMEOUT="${4:-60}"
+            local TMP_DIR
+            TMP_DIR=$(mktemp -d)
+            local PAGE=1
+            local PAGE_COUNT=1
+            local ALL_OK=1
 
-          echo "Pobieranie najnowszych aktualności ze Strapi..."
-          A_HTTP_CODE=$(curl -g -s -o /tmp/latest_aktualnosci.json -w "%{http_code}" --connect-timeout 20 --max-time 60 "https://spoleczna-strapi.onrender.com/api/aktualnoscs?populate=*&pagination[pageSize]=100&sort=Data:desc,createdAt:desc" || echo "000")
-          echo "Aktualnosci HTTP Code: $A_HTTP_CODE"
-          if [ "$A_HTTP_CODE" = "200" ] && [ -s /tmp/latest_aktualnosci.json ]; then
-            A_COUNT=$(jq '.data | length' /tmp/latest_aktualnosci.json 2>/dev/null || echo 0)
-            if [ "$A_COUNT" -gt 0 ]; then
-              cp /tmp/latest_aktualnosci.json data/aktualnosci.json
-              echo "has_data=true" >> $GITHUB_OUTPUT
-            fi
-          else
-            echo "Aktualności: odpowiedź $A_HTTP_CODE."
-          fi
+            echo "Pobieranie wszystkich stron ($LABEL) ze Strapi na Render..."
 
-          echo "Pobieranie najnowszych wydań gazetki ze Strapi..."
-          G_HTTP_CODE=$(curl -g -s -o /tmp/latest_gazetka.json -w "%{http_code}" --connect-timeout 20 --max-time 60 "https://spoleczna-strapi.onrender.com/api/gazetkas?populate=*&pagination[pageSize]=100&sort=Data:desc,createdAt:desc" || echo "000")
-          echo "Gazetka HTTP Code: $G_HTTP_CODE"
-          if [ "$G_HTTP_CODE" = "200" ] && [ -s /tmp/latest_gazetka.json ]; then
-            G_COUNT=$(jq '.data | length' /tmp/latest_gazetka.json 2>/dev/null || echo 0)
-            if [ "$G_COUNT" -gt 0 ]; then
-              cp /tmp/latest_gazetka.json data/gazetka.json
-              echo "has_data=true" >> $GITHUB_OUTPUT
+            while [ "$PAGE" -le "$PAGE_COUNT" ]; do
+              local PAGE_FILE="$TMP_DIR/page_${PAGE}.json"
+              local URL="${BASE_URL}&pagination[pageSize]=100&pagination[page]=${PAGE}"
+              local HTTP_CODE
+              HTTP_CODE=$(curl -g -s -o "$PAGE_FILE" -w "%{http_code}" --connect-timeout 30 --max-time "$TIMEOUT" "$URL" || echo "000")
+              echo "  [$LABEL] Strona $PAGE HTTP Code: $HTTP_CODE"
+
+              if [ "$HTTP_CODE" != "200" ] || [ ! -s "$PAGE_FILE" ] || ! jq -e '.data | type == "array"' "$PAGE_FILE" >/dev/null 2>&1; then
+                echo "  [$LABEL] Błąd pobierania strony $PAGE (kod: $HTTP_CODE) – pomijam aktualizację pliku."
+                ALL_OK=0
+                break
+              fi
+
+              if [ "$PAGE" -eq 1 ]; then
+                PAGE_COUNT=$(jq -r '.meta.pagination.pageCount // 1' "$PAGE_FILE" 2>/dev/null || echo 1)
+                if ! [[ "$PAGE_COUNT" =~ ^[0-9]+$ ]] || [ "$PAGE_COUNT" -lt 1 ]; then
+                  PAGE_COUNT=1
+                fi
+                echo "  [$LABEL] Wykryto $PAGE_COUNT stron(y) w Strapi."
+              fi
+
+              PAGE=$((PAGE + 1))
+            done
+
+            if [ "$ALL_OK" -eq 1 ]; then
+              local MERGED_FILE="$TMP_DIR/merged.json"
+              jq -s '
+                (map(.data) | add // []) as $all |
+                ($all | reduce .[] as $item ({seen: {}, items: []};
+                  (($item.documentId // ($item.id | tostring)) // "") as $key |
+                  if ($key != "" and .seen[$key]) then .
+                  else {seen: (.seen + {($key): true}), items: (.items + [$item])}
+                  end
+                ) | .items) as $unique |
+                {
+                  data: $unique,
+                  meta: {
+                    pagination: {
+                      page: 1,
+                      pageSize: ($unique | length),
+                      pageCount: 1,
+                      total: ($unique | length)
+                    }
+                  }
+                }
+              ' "$TMP_DIR"/page_*.json > "$MERGED_FILE"
+
+              local TOTAL_COUNT
+              TOTAL_COUNT=$(jq '.data | length' "$MERGED_FILE" 2>/dev/null || echo 0)
+              echo "  [$LABEL] Złączono łącznie $TOTAL_COUNT unikalnych wpisów."
+
+              if [ "$TOTAL_COUNT" -gt 0 ]; then
+                cp "$MERGED_FILE" "$OUT_FILE"
+                echo "has_data=true" >> "$GITHUB_OUTPUT"
+              fi
             fi
-          else
-            echo "Gazetka: odpowiedź $G_HTTP_CODE."
-          fi
+
+            rm -rf "$TMP_DIR"
+          }
+
+          fetch_all_pages "Galerie" "https://spoleczna-strapi.onrender.com/api/galerias?populate=*&sort=Data:desc,createdAt:desc" "data/galerie.json" 90
+          fetch_all_pages "Aktualności" "https://spoleczna-strapi.onrender.com/api/aktualnoscs?populate=*&sort=Data:desc,createdAt:desc" "data/aktualnosci.json" 60
+          fetch_all_pages "Gazetka" "https://spoleczna-strapi.onrender.com/api/gazetkas?populate=*&sort=Data:desc,createdAt:desc" "data/gazetka.json" 60
 
           exit 0
 

@@ -131,6 +131,61 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ------------------------------------------------------------------
+  // 0b. UNIWERSALNE POBIERANIE WSZYSTKICH STRON ZE STRAPI (BRAK LIMITU 100 WPISÓW)
+  // ------------------------------------------------------------------
+  async function fetchAllStrapiCollection(baseUrl, pathAndQuery, timeoutMs = 8000) {
+    const fetchPage = async (page) => {
+      const sep = pathAndQuery.includes('?') ? '&' : '?';
+      const url = `${baseUrl}${pathAndQuery}${sep}pagination[pageSize]=100&pagination[page]=${page}`;
+      const fetchOptions = {
+        cache: 'no-store',
+        headers: { 'Accept': 'application/json' }
+      };
+      let controller = null;
+      let timeoutId = null;
+      if (typeof AbortController !== 'undefined') {
+        controller = new AbortController();
+        fetchOptions.signal = controller.signal;
+        timeoutId = setTimeout(() => controller.abort(), timeoutMs);
+      }
+      try {
+        const res = await fetch(url, fetchOptions);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return await res.json();
+      } finally {
+        if (timeoutId) clearTimeout(timeoutId);
+      }
+    };
+
+    const firstJson = await fetchPage(1);
+    const firstItems = Array.isArray(firstJson) ? firstJson : (Array.isArray(firstJson?.data) ? firstJson.data : []);
+    const pageCount = Number(firstJson?.meta?.pagination?.pageCount || 1);
+
+    let allItems = [...firstItems];
+    if (pageCount > 1) {
+      const restPromises = [];
+      for (let p = 2; p <= pageCount; p++) {
+        restPromises.push(fetchPage(p));
+      }
+      const restPages = await Promise.all(restPromises);
+      restPages.forEach(pageJson => {
+        const items = Array.isArray(pageJson) ? pageJson : (Array.isArray(pageJson?.data) ? pageJson.data : []);
+        allItems = allItems.concat(items);
+      });
+    }
+
+    // Deduplikacja po documentId / id (ochrona przed przesunięciem paginacji w trakcie pobierania)
+    const seen = new Set();
+    return allItems.filter(item => {
+      const key = item && (item.documentId || (item.id != null ? String(item.id) : null));
+      if (!key) return true;
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
+  }
+
+  // ------------------------------------------------------------------
   // 1. GŁÓWNY BANER (HERO SLIDER) – PŁYNNA I NIEZAWODNA ROTACJA
   // ------------------------------------------------------------------
   const slides = document.querySelectorAll('.hero-slide');
@@ -1237,7 +1292,7 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
 
-    const CACHE_KEY = 'pssp_cached_albums_v10';
+    const CACHE_KEY = 'pssp_cached_albums_v11';
 
     // A. Jeśli mamy album wstępnie rozpoznany przez synchroniczny skrypt w <head>
     if (window.__PRELOADED_DIRECT_ALBUM__) {
@@ -1271,6 +1326,7 @@ document.addEventListener('DOMContentLoaded', () => {
       localStorage.removeItem('pssp_cached_albums_v7');
       localStorage.removeItem('pssp_cached_albums_v8');
       localStorage.removeItem('pssp_cached_albums_v9');
+      localStorage.removeItem('pssp_cached_albums_v10');
       const cached = localStorage.getItem(CACHE_KEY);
       if (cached) {
         const parsed = JSON.parse(cached);
@@ -1431,7 +1487,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Błyskawiczny odczyt ze statycznego pliku data/galerie.json (zawsze działa natychmiast na GitHub Pages)
     async function loadStaticFallback(forceBust = false) {
-      const cacheBust = forceBust ? `?v=${Date.now()}` : `?v=20261110v9`;
+      const cacheBust = `?bust=${Date.now()}`;
       const candidates = [];
       try {
         candidates.push(new URL(`data/galerie.json${cacheBust}`, window.location.href).href);
@@ -1475,33 +1531,22 @@ document.addEventListener('DOMContentLoaded', () => {
       return false;
     }
 
-    // Odpytanie chmurowego API Strapi (w tle lub przy ręcznym kliknięciu Odśwież)
+    // Odpytanie chmurowego API Strapi (pobiera WSZYSTKIE strony bez limitu 100 galerii)
     async function syncFromCloudBackend(isManual = false) {
-      // UWAGA: Nigdy nie dodawać niestandardowych parametrów (jak _t), bo Strapi v5 rzuca błędem HTTP 400!
-      const endpoint = `${activeStrapiBase}/api/galerias?populate=*&pagination[pageSize]=100&sort=createdAt:desc,id:desc`;
       const refreshBtn = document.getElementById('gallery-refresh-btn');
       const refreshIcon = refreshBtn ? refreshBtn.querySelector('i') : null;
 
       if (refreshIcon) refreshIcon.classList.add('fa-spin');
 
       try {
-        const timeoutMs = 4000; // Szybki timeout 4s - jeśli chmura jest niedostępna, natychmiast przełącz na GitHub Pages
-        const fetchOptions = {
-          cache: 'no-store',
-          headers: {
-            'Accept': 'application/json'
-          }
-        };
-        if (typeof AbortSignal !== 'undefined' && AbortSignal.timeout) {
-          fetchOptions.signal = AbortSignal.timeout(timeoutMs);
-        }
-        const res = await fetch(endpoint, fetchOptions);
-        if (!res.ok) {
-          throw new Error('HTTP ' + res.status);
-        }
-        const json = await res.json();
-        if (Array.isArray(json.data) && json.data.length > 0) {
-          const mapped = mapStrapiToAlbums(json.data, activeStrapiBase);
+        const timeoutMs = isManual ? 12000 : 8000;
+        const items = await fetchAllStrapiCollection(
+          activeStrapiBase,
+          '/api/galerias?populate=*&sort=createdAt:desc,id:desc',
+          timeoutMs
+        );
+        if (Array.isArray(items) && items.length > 0) {
+          const mapped = mapStrapiToAlbums(items, activeStrapiBase);
           if (mapped.length > 0) {
             allAlbums = mapped;
             try {
@@ -1540,12 +1585,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Główna funkcja orkiestrująca wczytywanie
     async function loadGalleriesFromBackend() {
-      // 1. ZAWSZE natychmiast wczytaj z pliku statycznego GitHub Pages (0 ms czekania dla odwiedzających)
+      // 1. ZAWSZE pobierz świeży plik statyczny z GitHub Pages (gwarantuje aktualną liczbę galerii nawet gdy Render śpi)
       if (allAlbums.length === 0) {
-        await loadStaticFallback(false);
+        await loadStaticFallback(true);
+      } else {
+        loadStaticFallback(true);
       }
 
-      // 2. W tle z krótkim 4s timeoutem sprawdź czy chmura ma nowsze dane
+      // 2. W tle pobierz wszystkie strony bezpośrednio z chmury Strapi
       syncFromCloudBackend(false);
     }
 
@@ -2381,20 +2428,11 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       try {
-        const endpoint = `${activeStrapiBase}/api/gazetkas?populate=*&pagination[pageSize]=100&sort=Data:desc,createdAt:desc`;
-        const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 12000);
-
-        const res = await fetch(endpoint, {
-          signal: controller.signal,
-          headers: { 'Accept': 'application/json' }
-        });
-        clearTimeout(timeoutId);
-
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-
-        const json = await res.json();
-        const items = Array.isArray(json) ? json : (json.data || []);
+        const items = await fetchAllStrapiCollection(
+          activeStrapiBase,
+          '/api/gazetkas?populate=*&sort=Data:desc,createdAt:desc',
+          12000
+        );
 
         if (items.length > 0) {
           const mapped = mapStrapiToGazetkas(items, activeStrapiBase);
@@ -3037,25 +3075,14 @@ document.addEventListener('DOMContentLoaded', () => {
       return false;
     }
 
-    // 3. Pobieranie na żywo z chmury Strapi
+    // 3. Pobieranie na żywo z chmury Strapi (wszystkie strony bez limitu 100)
     async function syncFromCloudBackend(isManual = false) {
       try {
-        const endpoint = `${activeStrapiBase}/api/aktualnoscs?populate=*&pagination[pageSize]=100&sort=Data:desc,createdAt:desc`;
-        const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 4000);
-
-        const res = await fetch(endpoint, {
-          signal: controller.signal,
-          headers: { 'Accept': 'application/json' }
-        });
-        clearTimeout(timeoutId);
-
-        if (!res.ok) {
-          throw new Error('HTTP ' + res.status);
-        }
-
-        const json = await res.json();
-        const items = Array.isArray(json) ? json : (json.data || []);
+        const items = await fetchAllStrapiCollection(
+          activeStrapiBase,
+          '/api/aktualnoscs?populate=*&sort=Data:desc,createdAt:desc',
+          isManual ? 12000 : 8000
+        );
         if (items.length > 0) {
           const mapped = mapStrapiToNews(items, activeStrapiBase);
           allNews = mapped;
