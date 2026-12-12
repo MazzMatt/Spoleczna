@@ -1,6 +1,122 @@
 {
   "data": [
     {
+      "id": 84,
+      "documentId": "hcsewwrqr79jxlzzk3h4q91z",
+      "Tytul": "Projekt \"Aktywni Błękitni\"",
+      "Data": "2026-12-11",
+      "Opis": "26 listopada w ramach projektu \"Aktywni błękitni\" uczniowie obejrzeli prezentację \"Wody podziemne- ukryty skarb\" przygotowaną przez Gabrysia z klasy 8. Młodzież dowiedziała się, czym są wody podziemne i jakie mają znaczenie dla ludzi i przyrody.\n Podczas spotkania uczennice z klasy 8 wykonały eksperyment dotyczący przemieszczania się wód w gruncie oraz wędrówki zanieczyszczeń pod ziemią.\nChętni uczniowie z klasy 7 i 8 przygotowali plakaty pokazujące potencjalne źródła zanieczyszczeń wód podziemnych, a Magda z kl.4 i Dominika z kl.5- schemat \"Wędrówka kropli wody\" . \nGratulujemy pomysłów!",
+      "createdAt": "2026-12-11T23:27:42.169Z",
+      "updatedAt": "2026-12-11T23:27:42.169Z",
+      "publishedAt": "2026-12-11T23:27:42.283Z",
+      "Zdjecie": {
+        "id": 1872,
+        "documentId": "awp3gp39313tjv21hsq5oxfs",
+        "name": "Projekt „Aktywni Błękitni” – Razem dla Wody.png",
+        "alternativeText": null,
+        "caption": null,
+        "focalPoint": null,
+        "width": 1536,
+        "height": 1024,
+        "formats": {
+          "thumbnail": {
+            "ext": ".png",
+            "url": "https://res.cloudinary.com/zpylz0ih/image/upload/v1797031635/thumbnail_Projekt_Aktywni_Blekitni_Razem_dla_Wody_1c63060a55.png",
+            "hash": "thumbnail_Projekt_Aktywni_Blekitni_Razem_dla_Wody_1c63060a55",
+            "mime": "image/png",
+            "name": "thumbnail_Projekt „Aktywni Błękitni” – Razem dla Wody.png",
+            "path": null,
+            "size": 99.36,
+            "width": 234,
+            "height": 156,
+            "sizeInBytes": 99358,
+            "provider_metadata": {
+              "public_id": "thumbnail_Projekt_Aktywni_Blekitni_Razem_dla_Wody_1c63060a55",
+              "resource_type": "image"
+            }
+          }
+        },
+        "hash": "Projekt_Aktywni_Blekitni_Razem_dla_Wody_1c63060a55",
+        "ext": ".png",
+        "mime": "image/png",
+        "size": 2496.4,
+        "url": "https://res.cloudinary.com/zpylz0ih/image/upload/v1797031635/Projekt_Aktywni_Blekitni_Razem_dla_Wody_1c63060a55.png",
+        "previewUrl": null,
+        "provider": "cloudinary",
+        "provider_metadata": {
+          "public_id": "Projekt_Aktywni_Blekitni_Razem_dla_Wody_1c63060a55",
+          "resource_type": "image"
+        },
+        "createdAt": "2026-12-11T23:27:15.919Z",
+        "updatedAt": "2026-12-11T23:27:15.919Z",
+        "publishedAt": "2026-12-11T23:27:15.919Z"
+      },
+      "Galeria": null,
+      "Gazetka": null
+    },
+    {
+      "id": 82,
+      "documentId": "r2ira4swdc0h6x4znq1kl07e",
+      "Tytul": "10 grudnia – Międzynarodowy Dzień Praw Człowieka",
+      "Data": "2026-12-08",
+      "Opis": "Czy o prawach człowieka można rozmawiać ciekawie, z uśmiechem i poprzez dobrą zabawę? Oczywiście, że tak! Z okazji Międzynarodowego Dnia Praw Człowieka uczennice klasy VIII przygotowały  i zrealizowały wyjątkowy projekt edukacyjny, którego uczestnikami byli uczniowie klas IV, VI i VII. Starsze koleżanki wcieliły się w rolę prowadzących i zaprosiły młodszych uczniów do wspólnej podróży po świecie praw, wolności i odpowiedzialności.\nNie było nudnych wykładów! Były za to:\n•\tprezentacje, które przybliżyły najważniejsze prawa człowieka;\n•\tzagadki i quizy, sprawdzające wiedzę i spostrzegawczość;\n•\tkazusy i sytuacje problemowe, w których trzeba było wykazać się umiejętnością analizowania, argumentowania i podejmowania właściwych decyzji;\n•\telementy dyskusji, pozwalające wyrażać własne zdanie i szanować odmienne poglądy;\n•\tkolorowanki i zadania kreatywne, dzięki którym ważne treści nabrały barw;\n•\twspólne rozwiązywanie problemów, uczące, że prawa człowieka dotyczą każdego z nas – niezależnie od wieku.\nByła nauka przez działanie, współpraca, odrobina zdrowej rywalizacji, mnóstwo zaangażowania i przede wszystkim świetna atmosfera! Projekt pokazał, że o sprawach ważnych można mówić przystępnie, kreatywnie i z humorem, a wiedzę najlepiej zdobywa się wtedy, gdy można ją wykorzystać w praktyceWielkie brawa dla ósmoklasistek za pomysłowość, odpowiedzialność i umiejętność dzielenia się wiedzą!  ",
+      "createdAt": "2026-12-11T23:22:37.366Z",
+      "updatedAt": "2026-12-11T23:22:37.366Z",
+      "publishedAt": "2026-12-11T23:22:37.475Z",
+      "Zdjecie": {
+        "id": 1871,
+        "documentId": "lww73n7qx79b8s9o1zd862ir",
+        "name": "20261208_123439.jpg",
+        "alternativeText": null,
+        "caption": null,
+        "focalPoint": null,
+        "width": 3317,
+        "height": 2574,
+        "formats": {
+          "thumbnail": {
+            "ext": ".jpg",
+            "url": "https://res.cloudinary.com/zpylz0ih/image/upload/v1797031335/thumbnail_20261208_123439_535fed0398.jpg",
+            "hash": "thumbnail_20261208_123439_535fed0398",
+            "mime": "image/jpeg",
+            "name": "thumbnail_20261208_123439.jpg",
+            "path": null,
+            "size": 8.87,
+            "width": 201,
+            "height": 156,
+            "sizeInBytes": 8865,
+            "provider_metadata": {
+              "public_id": "thumbnail_20261208_123439_535fed0398",
+              "resource_type": "image"
+            }
+          }
+        },
+        "hash": "20261208_123439_535fed0398",
+        "ext": ".jpg",
+        "mime": "image/jpeg",
+        "size": 2110.53,
+        "url": "https://res.cloudinary.com/zpylz0ih/image/upload/v1797031336/20261208_123439_535fed0398.jpg",
+        "previewUrl": null,
+        "provider": "cloudinary",
+        "provider_metadata": {
+          "public_id": "20261208_123439_535fed0398",
+          "resource_type": "image"
+        },
+        "createdAt": "2026-12-11T23:22:16.790Z",
+        "updatedAt": "2026-12-11T23:22:16.790Z",
+        "publishedAt": "2026-12-11T23:22:16.790Z"
+      },
+      "Galeria": {
+        "id": 231,
+        "documentId": "skia9ssjenrs7nz3eq6yshgv",
+        "Tytul": "Dzień Praw Człowieka",
+        "Data": "2026-12-08",
+        "createdAt": "2026-12-11T23:20:18.457Z",
+        "updatedAt": "2026-12-11T23:20:18.457Z",
+        "publishedAt": "2026-12-11T23:20:18.573Z"
+      },
+      "Gazetka": null
+    },
+    {
       "id": 78,
       "documentId": "kn1bfw7edjrwz96mv13hgyv4",
       "Tytul": "Andrzejki w naszej szkole! 🕯️🔮✨",
@@ -2132,9 +2248,9 @@
   "meta": {
     "pagination": {
       "page": 1,
-      "pageSize": 36,
+      "pageSize": 38,
       "pageCount": 1,
-      "total": 36
+      "total": 38
     }
   }
 }

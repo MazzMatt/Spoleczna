@@ -1,6 +1,311 @@
 {
   "data": [
     {
+      "id": 231,
+      "documentId": "skia9ssjenrs7nz3eq6yshgv",
+      "Tytul": "Dzień Praw Człowieka",
+      "Data": "2026-12-08",
+      "createdAt": "2026-12-11T23:20:18.457Z",
+      "updatedAt": "2026-12-11T23:20:18.457Z",
+      "publishedAt": "2026-12-11T23:20:18.573Z",
+      "Okladka": {
+        "id": 1864,
+        "documentId": "zppr8xgx0ni7ynipwt1y3uhx",
+        "name": "20261208_123439.jpg",
+        "alternativeText": null,
+        "caption": null,
+        "focalPoint": null,
+        "width": 3317,
+        "height": 2574,
+        "formats": {
+          "thumbnail": {
+            "ext": ".jpg",
+            "url": "https://res.cloudinary.com/zpylz0ih/image/upload/v1797031143/thumbnail_20261208_123439_7357609d42.jpg",
+            "hash": "thumbnail_20261208_123439_7357609d42",
+            "mime": "image/jpeg",
+            "name": "thumbnail_20261208_123439.jpg",
+            "path": null,
+            "size": 8.87,
+            "width": 201,
+            "height": 156,
+            "sizeInBytes": 8865,
+            "provider_metadata": {
+              "public_id": "thumbnail_20261208_123439_7357609d42",
+              "resource_type": "image"
+            }
+          }
+        },
+        "hash": "20261208_123439_7357609d42",
+        "ext": ".jpg",
+        "mime": "image/jpeg",
+        "size": 2110.53,
+        "url": "https://res.cloudinary.com/zpylz0ih/image/upload/v1797031144/20261208_123439_7357609d42.jpg",
+        "previewUrl": null,
+        "provider": "cloudinary",
+        "provider_metadata": {
+          "public_id": "20261208_123439_7357609d42",
+          "resource_type": "image"
+        },
+        "createdAt": "2026-12-11T23:19:04.892Z",
+        "updatedAt": "2026-12-11T23:19:04.892Z",
+        "publishedAt": "2026-12-11T23:19:04.892Z"
+      },
+      "Zdjecia": [
+        {
+          "id": 1865,
+          "documentId": "semhcqbcoeeqjk77k2qgbodz",
+          "name": "20261208_123439.jpg",
+          "alternativeText": null,
+          "caption": null,
+          "focalPoint": null,
+          "width": 3317,
+          "height": 2574,
+          "formats": {
+            "thumbnail": {
+              "ext": ".jpg",
+              "url": "https://res.cloudinary.com/zpylz0ih/image/upload/v1797031154/thumbnail_20261208_123439_0ac10df9cb.jpg",
+              "hash": "thumbnail_20261208_123439_0ac10df9cb",
+              "mime": "image/jpeg",
+              "name": "thumbnail_20261208_123439.jpg",
+              "path": null,
+              "size": 8.87,
+              "width": 201,
+              "height": 156,
+              "sizeInBytes": 8865,
+              "provider_metadata": {
+                "public_id": "thumbnail_20261208_123439_0ac10df9cb",
+                "resource_type": "image"
+              }
+            }
+          },
+          "hash": "20261208_123439_0ac10df9cb",
+          "ext": ".jpg",
+          "mime": "image/jpeg",
+          "size": 2110.53,
+          "url": "https://res.cloudinary.com/zpylz0ih/image/upload/v1797031154/20261208_123439_0ac10df9cb.jpg",
+          "previewUrl": null,
+          "provider": "cloudinary",
+          "provider_metadata": {
+            "public_id": "20261208_123439_0ac10df9cb",
+            "resource_type": "image"
+          },
+          "createdAt": "2026-12-11T23:19:15.368Z",
+          "updatedAt": "2026-12-11T23:19:15.368Z",
+          "publishedAt": "2026-12-11T23:19:15.368Z"
+        },
+        {
+          "id": 1866,
+          "documentId": "px8xv85w4ut7ofpab8xhl145",
+          "name": "20261208_131423.jpg",
+          "alternativeText": null,
+          "caption": null,
+          "focalPoint": null,
+          "width": 4254,
+          "height": 2604,
+          "formats": {
+            "thumbnail": {
+              "ext": ".jpg",
+              "url": "https://res.cloudinary.com/zpylz0ih/image/upload/v1797031159/thumbnail_20261208_131423_498dd541c6.jpg",
+              "hash": "thumbnail_20261208_131423_498dd541c6",
+              "mime": "image/jpeg",
+              "name": "thumbnail_20261208_131423.jpg",
+              "path": null,
+              "size": 10.62,
+              "width": 245,
+              "height": 150,
+              "sizeInBytes": 10615,
+              "provider_metadata": {
+                "public_id": "thumbnail_20261208_131423_498dd541c6",
+                "resource_type": "image"
+              }
+            }
+          },
+          "hash": "20261208_131423_498dd541c6",
+          "ext": ".jpg",
+          "mime": "image/jpeg",
+          "size": 2853.61,
+          "url": "https://res.cloudinary.com/zpylz0ih/image/upload/v1797031159/20261208_131423_498dd541c6.jpg",
+          "previewUrl": null,
+          "provider": "cloudinary",
+          "provider_metadata": {
+            "public_id": "20261208_131423_498dd541c6",
+            "resource_type": "image"
+          },
+          "createdAt": "2026-12-11T23:19:19.932Z",
+          "updatedAt": "2026-12-11T23:19:19.932Z",
+          "publishedAt": "2026-12-11T23:19:19.932Z"
+        },
+        {
+          "id": 1867,
+          "documentId": "d073x0qfkrbn7wr9gv0ldas2",
+          "name": "20261209_080452.jpg",
+          "alternativeText": null,
+          "caption": null,
+          "focalPoint": null,
+          "width": 3721,
+          "height": 2604,
+          "formats": {
+            "thumbnail": {
+              "ext": ".jpg",
+              "url": "https://res.cloudinary.com/zpylz0ih/image/upload/v1797031163/thumbnail_20261209_080452_a0fde21138.jpg",
+              "hash": "thumbnail_20261209_080452_a0fde21138",
+              "mime": "image/jpeg",
+              "name": "thumbnail_20261209_080452.jpg",
+              "path": null,
+              "size": 10.26,
+              "width": 223,
+              "height": 156,
+              "sizeInBytes": 10256,
+              "provider_metadata": {
+                "public_id": "thumbnail_20261209_080452_a0fde21138",
+                "resource_type": "image"
+              }
+            }
+          },
+          "hash": "20261209_080452_a0fde21138",
+          "ext": ".jpg",
+          "mime": "image/jpeg",
+          "size": 2662.42,
+          "url": "https://res.cloudinary.com/zpylz0ih/image/upload/v1797031163/20261209_080452_a0fde21138.jpg",
+          "previewUrl": null,
+          "provider": "cloudinary",
+          "provider_metadata": {
+            "public_id": "20261209_080452_a0fde21138",
+            "resource_type": "image"
+          },
+          "createdAt": "2026-12-11T23:19:24.464Z",
+          "updatedAt": "2026-12-11T23:19:24.464Z",
+          "publishedAt": "2026-12-11T23:19:24.464Z"
+        },
+        {
+          "id": 1868,
+          "documentId": "fnmc0iul8hs3laexvb70p8pd",
+          "name": "20261209_084228.jpg",
+          "alternativeText": null,
+          "caption": null,
+          "focalPoint": null,
+          "width": 3989,
+          "height": 2596,
+          "formats": {
+            "thumbnail": {
+              "ext": ".jpg",
+              "url": "https://res.cloudinary.com/zpylz0ih/image/upload/v1797031167/thumbnail_20261209_084228_09db4a6e8a.jpg",
+              "hash": "thumbnail_20261209_084228_09db4a6e8a",
+              "mime": "image/jpeg",
+              "name": "thumbnail_20261209_084228.jpg",
+              "path": null,
+              "size": 11.9,
+              "width": 240,
+              "height": 156,
+              "sizeInBytes": 11898,
+              "provider_metadata": {
+                "public_id": "thumbnail_20261209_084228_09db4a6e8a",
+                "resource_type": "image"
+              }
+            }
+          },
+          "hash": "20261209_084228_09db4a6e8a",
+          "ext": ".jpg",
+          "mime": "image/jpeg",
+          "size": 3075.11,
+          "url": "https://res.cloudinary.com/zpylz0ih/image/upload/v1797031168/20261209_084228_09db4a6e8a.jpg",
+          "previewUrl": null,
+          "provider": "cloudinary",
+          "provider_metadata": {
+            "public_id": "20261209_084228_09db4a6e8a",
+            "resource_type": "image"
+          },
+          "createdAt": "2026-12-11T23:19:28.873Z",
+          "updatedAt": "2026-12-11T23:19:28.873Z",
+          "publishedAt": "2026-12-11T23:19:28.873Z"
+        },
+        {
+          "id": 1869,
+          "documentId": "t1kk0qrmwwjwxxvhjzikc0h5",
+          "name": "20261210_080201.jpg",
+          "alternativeText": null,
+          "caption": null,
+          "focalPoint": null,
+          "width": 3223,
+          "height": 2419,
+          "formats": {
+            "thumbnail": {
+              "ext": ".jpg",
+              "url": "https://res.cloudinary.com/zpylz0ih/image/upload/v1797031171/thumbnail_20261210_080201_60e90c9c42.jpg",
+              "hash": "thumbnail_20261210_080201_60e90c9c42",
+              "mime": "image/jpeg",
+              "name": "thumbnail_20261210_080201.jpg",
+              "path": null,
+              "size": 8.41,
+              "width": 208,
+              "height": 156,
+              "sizeInBytes": 8408,
+              "provider_metadata": {
+                "public_id": "thumbnail_20261210_080201_60e90c9c42",
+                "resource_type": "image"
+              }
+            }
+          },
+          "hash": "20261210_080201_60e90c9c42",
+          "ext": ".jpg",
+          "mime": "image/jpeg",
+          "size": 1833.07,
+          "url": "https://res.cloudinary.com/zpylz0ih/image/upload/v1797031172/20261210_080201_60e90c9c42.jpg",
+          "previewUrl": null,
+          "provider": "cloudinary",
+          "provider_metadata": {
+            "public_id": "20261210_080201_60e90c9c42",
+            "resource_type": "image"
+          },
+          "createdAt": "2026-12-11T23:19:32.537Z",
+          "updatedAt": "2026-12-11T23:19:32.537Z",
+          "publishedAt": "2026-12-11T23:19:32.537Z"
+        },
+        {
+          "id": 1870,
+          "documentId": "ro3v6m485haf5lhor1ysa9re",
+          "name": "20261210_084237.jpg",
+          "alternativeText": null,
+          "caption": null,
+          "focalPoint": null,
+          "width": 3789,
+          "height": 2599,
+          "formats": {
+            "thumbnail": {
+              "ext": ".jpg",
+              "url": "https://res.cloudinary.com/zpylz0ih/image/upload/v1797031175/thumbnail_20261210_084237_928c240758.jpg",
+              "hash": "thumbnail_20261210_084237_928c240758",
+              "mime": "image/jpeg",
+              "name": "thumbnail_20261210_084237.jpg",
+              "path": null,
+              "size": 10.76,
+              "width": 228,
+              "height": 156,
+              "sizeInBytes": 10761,
+              "provider_metadata": {
+                "public_id": "thumbnail_20261210_084237_928c240758",
+                "resource_type": "image"
+              }
+            }
+          },
+          "hash": "20261210_084237_928c240758",
+          "ext": ".jpg",
+          "mime": "image/jpeg",
+          "size": 2663.72,
+          "url": "https://res.cloudinary.com/zpylz0ih/image/upload/v1797031176/20261210_084237_928c240758.jpg",
+          "previewUrl": null,
+          "provider": "cloudinary",
+          "provider_metadata": {
+            "public_id": "20261210_084237_928c240758",
+            "resource_type": "image"
+          },
+          "createdAt": "2026-12-11T23:19:36.510Z",
+          "updatedAt": "2026-12-11T23:19:36.510Z",
+          "publishedAt": "2026-12-11T23:19:36.510Z"
+        }
+      ]
+    },
+    {
       "id": 227,
       "documentId": "t8utpuf9dx2rh4jzqlvbxn5y",
       "Tytul": "Andrzejki w naszej szkole !",
@@ -86920,9 +87225,9 @@
   "meta": {
     "pagination": {
       "page": 1,
-      "pageSize": 103,
+      "pageSize": 104,
       "pageCount": 1,
-      "total": 103
+      "total": 104
     }
   }
 }
