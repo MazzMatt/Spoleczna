@@ -1,6 +1,60 @@
 {
   "data": [
     {
+      "id": 86,
+      "documentId": "rldjfw7wwiz7ja69r2z5our3",
+      "Tytul": "Świąteczny prezent dla zdrowia – świąteczna misja klasy 6!",
+      "Data": "2026-12-17",
+      "Opis": "Z okazji zbliżających się świąt uczniowie klasy 6 wzięli udział w wyjątkowych\nzajęciach edukacji zdrowotnej pod hasłem „Świąteczny prezent dla zdrowia”.\nPracując w zespołach, wcielili się w role mikołajkowych ekspertów i elfów\nzdrowego stylu życia. Każda grupa otrzymała specjalną misję do wykonania.\nUczniowie odkrywali tajniki zdrowego odżywiania, przypominali sobie, jak\nważna jest aktywność fizyczna, sen i odpoczynek, rozmawiali o zimowym\nbezpieczeństwie oraz o znaczeniu życzliwości i dobrych relacji.\nNie zabrakło pomysłów, dyskusji, kreatywnych rozwiązań i wspólnego\ndziałania. Na zakończenie każda grupa przygotowała własne rady dla innych, a\nuczniowie zastanowili się, jaki zdrowy prezent mogą podarować samym sobie.\nDoszliśmy do wniosku, że najcenniejszym prezentem nie zawsze jest coś\nzapakowanego w kolorowy papier. Czasem jest nim zdrowie, uśmiech, przyjaźń\ni troska o siebie oraz innych.",
+      "createdAt": "2026-12-17T07:34:50.555Z",
+      "updatedAt": "2026-12-17T07:34:50.555Z",
+      "publishedAt": "2026-12-17T07:34:50.751Z",
+      "Zdjecie": {
+        "id": 1873,
+        "documentId": "yf2qgz6xlrqmdh02um2m9eog",
+        "name": "20261216_085352.jpg",
+        "alternativeText": null,
+        "caption": null,
+        "focalPoint": null,
+        "width": 4624,
+        "height": 2604,
+        "formats": {
+          "thumbnail": {
+            "ext": ".jpg",
+            "url": "https://res.cloudinary.com/zpylz0ih/image/upload/v1797492884/thumbnail_20261216_085352_242fd00e20.jpg",
+            "hash": "thumbnail_20261216_085352_242fd00e20",
+            "mime": "image/jpeg",
+            "name": "thumbnail_20261216_085352.jpg",
+            "path": null,
+            "size": 10.55,
+            "width": 245,
+            "height": 138,
+            "sizeInBytes": 10554,
+            "provider_metadata": {
+              "public_id": "thumbnail_20261216_085352_242fd00e20",
+              "resource_type": "image"
+            }
+          }
+        },
+        "hash": "20261216_085352_242fd00e20",
+        "ext": ".jpg",
+        "mime": "image/jpeg",
+        "size": 3713.71,
+        "url": "https://res.cloudinary.com/zpylz0ih/image/upload/v1797492884/20261216_085352_242fd00e20.jpg",
+        "previewUrl": null,
+        "provider": "cloudinary",
+        "provider_metadata": {
+          "public_id": "20261216_085352_242fd00e20",
+          "resource_type": "image"
+        },
+        "createdAt": "2026-12-17T07:34:44.784Z",
+        "updatedAt": "2026-12-17T07:34:44.784Z",
+        "publishedAt": "2026-12-17T07:34:44.785Z"
+      },
+      "Galeria": null,
+      "Gazetka": null
+    },
+    {
       "id": 84,
       "documentId": "hcsewwrqr79jxlzzk3h4q91z",
       "Tytul": "Projekt \"Aktywni Błękitni\"",
@@ -2248,9 +2302,9 @@
   "meta": {
     "pagination": {
       "page": 1,
-      "pageSize": 38,
+      "pageSize": 39,
       "pageCount": 1,
-      "total": 38
+      "total": 39
     }
   }
 }
