@@ -1,6 +1,68 @@
 {
   "data": [
     {
+      "id": 88,
+      "documentId": "axbzicg348zg7miv6vtgw5fn",
+      "Tytul": "🌍 „Moje podróże” – Grecja, Francja i Kenia!",
+      "Data": "2026-12-18",
+      "Opis": "Za nami kolejne spotkania z cyklu „Moje podróże”, podczas których poznajemy świat dzięki opowieściom naszych podróżników.\n🇬🇷 W ubiegłym tygodniu wraz z Sandrą odwiedziliśmy Grecję. Zwiedziliśmy Ateny, wyspę Zakynthos, wpłynęliśmy do Zatoki Wraku i podziwialiśmy krasowe jaskinie Diros z ich przepięknymi formami naciekowymi.\n🇫🇷 Sergiusz oprowadził nas po malowniczych zakątkach Francji – od Normandii przez Bretanię i Oksytanię aż po Lazurowe Wybrzeże.\n🇰🇪 W tym tygodniu pan Paweł zabrał nas w podróż do Kenii. Poznaliśmy historię tego kraju, afrykańską przyrodę oraz codzienne życie jego mieszkańców. Mieliśmy okazję zobaczyć przywiezione z Kenii, ręcznie wykonane przedmioty codziennego użytku, nauczyć się kilku słów w języku suahili oraz obejrzeć filmy o Masajach.\nTakie spotkania to doskonała okazja do poznawania geografii, kultury i zwyczajów mieszkańców różnych zakątków świata. 🗺️\nDziękujemy naszym podróżnikom za podzielenie się swoimi wspomnieniami i doświadczeniami! ",
+      "createdAt": "2026-12-18T13:20:05.398Z",
+      "updatedAt": "2026-12-18T13:20:05.398Z",
+      "publishedAt": "2026-12-18T13:20:05.588Z",
+      "Zdjecie": {
+        "id": 1917,
+        "documentId": "wlblfcr6ew32vm3qb7jgi5re",
+        "name": "20261217_104044.jpg",
+        "alternativeText": null,
+        "caption": null,
+        "focalPoint": null,
+        "width": 4000,
+        "height": 2252,
+        "formats": {
+          "thumbnail": {
+            "ext": ".jpg",
+            "url": "https://res.cloudinary.com/zpylz0ih/image/upload/v1797599883/thumbnail_20261217_104044_c132e6088c.jpg",
+            "hash": "thumbnail_20261217_104044_c132e6088c",
+            "mime": "image/jpeg",
+            "name": "thumbnail_20261217_104044.jpg",
+            "path": null,
+            "size": 10.37,
+            "width": 245,
+            "height": 138,
+            "sizeInBytes": 10372,
+            "provider_metadata": {
+              "public_id": "thumbnail_20261217_104044_c132e6088c",
+              "resource_type": "image"
+            }
+          }
+        },
+        "hash": "20261217_104044_c132e6088c",
+        "ext": ".jpg",
+        "mime": "image/jpeg",
+        "size": 3238.23,
+        "url": "https://res.cloudinary.com/zpylz0ih/image/upload/v1797599883/20261217_104044_c132e6088c.jpg",
+        "previewUrl": null,
+        "provider": "cloudinary",
+        "provider_metadata": {
+          "public_id": "20261217_104044_c132e6088c",
+          "resource_type": "image"
+        },
+        "createdAt": "2026-12-18T13:18:04.063Z",
+        "updatedAt": "2026-12-18T13:18:04.063Z",
+        "publishedAt": "2026-12-18T13:18:04.064Z"
+      },
+      "Galeria": {
+        "id": 233,
+        "documentId": "apacefs3zjfy95ig9tj0zhlw",
+        "Tytul": "Spotkanie o Kenii",
+        "Data": "2026-12-17",
+        "createdAt": "2026-12-18T13:15:39.581Z",
+        "updatedAt": "2026-12-18T13:15:39.581Z",
+        "publishedAt": "2026-12-18T13:15:39.804Z"
+      },
+      "Gazetka": null
+    },
+    {
       "id": 86,
       "documentId": "rldjfw7wwiz7ja69r2z5our3",
       "Tytul": "Świąteczny prezent dla zdrowia – świąteczna misja klasy 6!",
@@ -2302,9 +2364,9 @@
   "meta": {
     "pagination": {
       "page": 1,
-      "pageSize": 39,
+      "pageSize": 40,
       "pageCount": 1,
-      "total": 39
+      "total": 40
     }
   }
 }
