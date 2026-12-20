@@ -8,47 +8,112 @@ interface CodeMirrorElement extends HTMLElement {
   CodeMirror?: CodeMirrorInstance;
 }
 
-function isElementBold(el: HTMLElement): boolean {
+function extractStyleClasses(doc: Document): { boldClasses: Set<string>; italicClasses: Set<string> } {
+  const boldClasses = new Set<string>();
+  const italicClasses = new Set<string>();
+
+  const styleTags = doc.querySelectorAll('style');
+  styleTags.forEach((styleTag) => {
+    const css = styleTag.textContent || '';
+    // Wyciągnij reguły typu ".s1 { ... font-weight: bold ... }" (Word dla macOS / Apple Pages / Cocoa HTML)
+    const ruleRegex = /([^{}]+)\{([^{}]+)\}/g;
+    let match: RegExpExecArray | null;
+    while ((match = ruleRegex.exec(css)) !== null) {
+      const selectors = match[1];
+      const body = match[2];
+      const isBold = /font-weight\s*:\s*(bold|bolder|[6-9]00)\b/i.test(body);
+      const isItalic = /font-style\s*:\s*(italic|oblique)\b/i.test(body);
+      if (!isBold && !isItalic) continue;
+
+      const classMatches = selectors.match(/\.([a-zA-Z0-9_-]+)/g);
+      if (classMatches) {
+        classMatches.forEach((cls) => {
+          const name = cls.slice(1);
+          if (isBold) boldClasses.add(name);
+          if (isItalic) italicClasses.add(name);
+        });
+      }
+    }
+  });
+
+  return { boldClasses, italicClasses };
+}
+
+function isElementBold(el: HTMLElement, boldClasses: Set<string>): boolean {
   const tag = el.tagName.toLowerCase();
+  const styleAttr = el.getAttribute('style') || '';
   const fw = (el.style?.fontWeight || '').trim().toLowerCase();
 
   // Google Docs często owija cały wklejany blok w <b style="font-weight:normal">
   if (fw === 'normal' || fw === '400' || fw === '300' || fw === 'lighter') {
     return false;
   }
+  if (/(?:^|;)\s*font-weight\s*:\s*(normal|400|300|lighter)\b/i.test(styleAttr)) {
+    return false;
+  }
+
   if (fw === 'bold' || fw === 'bolder' || /^(600|700|800|900)$/.test(fw)) {
     return true;
   }
-  if (tag === 'b' || tag === 'strong') {
+  if (/(?:^|;)\s*font-weight\s*:\s*(bold|bolder|[6-9]00)\b/i.test(styleAttr)) {
     return true;
+  }
+  if (tag === 'b' || tag === 'strong' || /^h[1-6]$/.test(tag)) {
+    return true;
+  }
+  if (el.classList && el.classList.length > 0) {
+    for (let i = 0; i < el.classList.length; i++) {
+      if (boldClasses.has(el.classList[i])) {
+        return true;
+      }
+    }
   }
   return false;
 }
 
-function isElementItalic(el: HTMLElement): boolean {
+function isElementItalic(el: HTMLElement, italicClasses: Set<string>): boolean {
   const tag = el.tagName.toLowerCase();
+  const styleAttr = el.getAttribute('style') || '';
   const fs = (el.style?.fontStyle || '').trim().toLowerCase();
 
-  if (fs === 'normal') return false;
-  if (fs === 'italic' || fs === 'oblique') return true;
-  if (tag === 'i' || tag === 'em') return true;
+  if (fs === 'normal' || /(?:^|;)\s*font-style\s*:\s*normal\b/i.test(styleAttr)) {
+    return false;
+  }
+  if (fs === 'italic' || fs === 'oblique' || /(?:^|;)\s*font-style\s*:\s*(italic|oblique)\b/i.test(styleAttr)) {
+    return true;
+  }
+  if (tag === 'i' || tag === 'em') {
+    return true;
+  }
+  if (el.classList && el.classList.length > 0) {
+    for (let i = 0; i < el.classList.length; i++) {
+      if (italicClasses.has(el.classList[i])) {
+        return true;
+      }
+    }
+  }
   return false;
 }
 
 function convertClipboardHtmlToMarkdown(html: string): { markdown: string; hasFormatting: boolean } {
-  // Jeśli schowek pochodzi z Worda, wytnij zawartość między <!--StartFragment--> a <!--EndFragment-->
-  let fragmentHtml = html;
+  const parser = new DOMParser();
+  // Parsujemy cały dokument HTML, aby zachować sekcję <style> (klasy CSS z Worda dla macOS / Pages)
+  const fullDoc = parser.parseFromString(html, 'text/html');
+  const { boldClasses, italicClasses } = extractStyleClasses(fullDoc);
+
+  // Jeśli schowek pochodzi z Worda i ma znaczniki fragmentu, parsujemy fragment w oparciu o wyciągnięte klasy
+  let body: HTMLElement | null = fullDoc.body;
   const startMarker = '<!--StartFragment-->';
   const endMarker = '<!--EndFragment-->';
-  const startIdx = fragmentHtml.indexOf(startMarker);
-  const endIdx = fragmentHtml.indexOf(endMarker);
+  const startIdx = html.indexOf(startMarker);
+  const endIdx = html.indexOf(endMarker);
   if (startIdx !== -1 && endIdx !== -1 && endIdx > startIdx) {
-    fragmentHtml = fragmentHtml.slice(startIdx + startMarker.length, endIdx);
+    const fragDoc = parser.parseFromString(html.slice(startIdx + startMarker.length, endIdx), 'text/html');
+    if (fragDoc.body) {
+      body = fragDoc.body;
+    }
   }
 
-  const parser = new DOMParser();
-  const doc = parser.parseFromString(fragmentHtml, 'text/html');
-  const body = doc.body;
   if (!body) return { markdown: '', hasFormatting: false };
 
   let hasFormatting = false;
@@ -58,9 +123,7 @@ function convertClipboardHtmlToMarkdown(html: string): { markdown: string; hasFo
 
   function walk(node: Node, inheritedBold: boolean, inheritedItalic: boolean): string {
     if (node.nodeType === Node.TEXT_NODE) {
-      // Zamień miękkie spacje z Worda/HTML na zwykłe spacje, zachowaj treść
-      let text = (node.nodeValue || '').replace(/\u00A0/g, ' ');
-      // Ignoruj puste znaki formatujące HTML między blokami
+      const text = (node.nodeValue || '').replace(/\u00A0/g, ' ');
       if (!text) return '';
       return text;
     }
@@ -80,8 +143,8 @@ function convertClipboardHtmlToMarkdown(html: string): { markdown: string; hasFo
       return '\n';
     }
 
-    const boldNow = inheritedBold || isElementBold(el);
-    const italicNow = inheritedItalic || isElementItalic(el);
+    const boldNow = inheritedBold || isElementBold(el, boldClasses);
+    const italicNow = inheritedItalic || isElementItalic(el, italicClasses);
 
     const becameBold = boldNow && !inheritedBold;
     const becameItalic = italicNow && !inheritedItalic;
@@ -91,9 +154,8 @@ function convertClipboardHtmlToMarkdown(html: string): { markdown: string; hasFo
       inner += walk(el.childNodes[i], boldNow, italicNow);
     }
 
-    // Obsługa list wypunktowanych z Worda/HTML
     if (tag === 'li') {
-      const cleaned = inner.replace(/\n+/g, ' ').trim();
+      const cleaned = inner.replace(/\n+/g, ' ').replace(/\t+/g, ' ').trim();
       if (!cleaned) return '';
       return `- ${cleaned}\n`;
     }
@@ -102,8 +164,7 @@ function convertClipboardHtmlToMarkdown(html: string): { markdown: string; hasFo
       return `\n${inner.trim()}\n\n`;
     }
 
-    // Aplikowanie pogrubienia i kursywy tylko do niepustej treści, przenosząc spacje poza znaczniki
-    // Każda linia jest owijana osobno, aby znaczniki ** nie urywały się na przejściu do nowego wiersza
+    // Aplikowanie pogrubienia i kursywy tylko do niepustej treści, każda linia osobno
     if ((becameBold || becameItalic) && inner.trim().length > 0) {
       const leadSpace = inner.match(/^([ \t]*)/)?.[1] || '';
       const trailSpace = inner.match(/([ \t]*)$/)?.[1] || '';
@@ -147,7 +208,6 @@ function convertClipboardHtmlToMarkdown(html: string): { markdown: string; hasFo
 
   let md = walk(body, false, false);
 
-  // Porządkowanie sąsiadujących znaczników pogrubienia (np. z kolejnych <span> w Wordzie)
   md = md
     .replace(/\*\*([ \t]*)\*\*/g, '$1')
     .replace(/\*\*\s+\*\*/g, ' ')
@@ -167,15 +227,20 @@ export default {
   bootstrap(_app: StrapiApp) {
     if (typeof document === 'undefined') return;
 
-    // Automatyczne zachowywanie pogrubień przy wklejaniu tekstu z Worda / Google Docs do edytora Strapi
+    // Automatyczne zachowywanie pogrubień przy wklejaniu tekstu z Worda (macOS/Windows), Pages i Google Docs
     document.addEventListener(
       'paste',
       (event: ClipboardEvent) => {
         try {
-          const target = event.target as HTMLElement | null;
-          if (!target) return;
+          const rawTarget = event.target as Node | null;
+          // W Safari/WebKit event.target w contenteditable bywa węzłem tekstowym (Text), który nie ma .closest()!
+          const targetEl =
+            rawTarget instanceof HTMLElement
+              ? rawTarget
+              : rawTarget?.parentElement || (document.activeElement as HTMLElement | null);
+          if (!targetEl) return;
 
-          const cmEl = target.closest('.CodeMirror') as CodeMirrorElement | null;
+          const cmEl = targetEl.closest('.CodeMirror') as CodeMirrorElement | null;
           if (!cmEl || !cmEl.CodeMirror) return;
 
           const html = event.clipboardData?.getData('text/html');
