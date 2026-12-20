@@ -2320,6 +2320,17 @@ html.stop-motion *::after {
   margin-bottom: 0;
 }
 
+.news-excerpt strong,
+.news-excerpt b {
+  font-weight: 700;
+  color: #0F172A;
+}
+
+.news-excerpt em,
+.news-excerpt i {
+  font-style: italic;
+}
+
 .news-card-footer {
   margin-top: 6px;
   padding-top: 14px;

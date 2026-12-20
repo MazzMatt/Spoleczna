@@ -2484,7 +2484,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const topPageInfo = document.getElementById('news-top-page-info');
     const ITEMS_PER_PAGE = 10;
     let currentPage = 1;
-    const CACHE_KEY = 'pssp_school_news_cache_v15';
+    const CACHE_KEY = 'pssp_school_news_cache_v16';
     let allNews = [];
 
     // Czyszczenie starej pamięci podręcznej
@@ -2499,21 +2499,26 @@ document.addEventListener('DOMContentLoaded', () => {
       localStorage.removeItem('pssp_school_news_cache_v12');
       localStorage.removeItem('pssp_school_news_cache_v13');
       localStorage.removeItem('pssp_school_news_cache_v14');
+      localStorage.removeItem('pssp_school_news_cache_v15');
     } catch (e) {}
 
     const CLOUD_STRAPI_URL = 'https://spoleczna-strapi.onrender.com';
     const isLocalhost = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
     const activeStrapiBase = window.STRAPI_URL || (isLocalhost ? 'http://localhost:1337' : CLOUD_STRAPI_URL);
 
-    // Inteligentne formatowanie i czyszczenie tekstu niezależnie od źródła kopiowania
+    // Inteligentne formatowanie i czyszczenie tekstu niezależnie od źródła kopiowania (z obsługą pogrubień)
     function formatPolishNewsContent(raw) {
       if (!raw) return '';
       let text = String(raw).replace(/\r\n/g, '\n').replace(/\r/g, '\n');
 
       // Obsługa tagów HTML w przypadku wklejenia sformatowanego tekstu z zewnętrznych stron
       if (/<[a-z][\s\S]*>/i.test(text)) {
+        // Zachowanie pogrubień z HTML (<strong>, <b>, <span style="...font-weight:bold/700...">)
+        text = text.replace(/<(strong|b)(?:\s[^>]*)?>([\s\S]*?)<\/\1>/gi, '**$2**');
+        text = text.replace(/<span[^>]*style="[^"]*font-weight\s*:\s*(?:bold|[6-9]00)[^"]*"[^>]*>([\s\S]*?)<\/span>/gi, '**$1**');
+        text = text.replace(/<(em|i)(?:\s[^>]*)?>([\s\S]*?)<\/\1>/gi, '*$2*');
         text = text.replace(/<br\s*[\/]?>/gi, '\n');
-        text = text.replace(/<\/p>/gi, '\n\n');
+        text = text.replace(/<\/(p|div|li|h[1-6])>/gi, '\n\n');
         text = text.replace(/<[^>]+>/g, '');
       }
 
@@ -2529,13 +2534,17 @@ document.addEventListener('DOMContentLoaded', () => {
       const paragraphs = [];
       let cur = [];
 
+      const stripInlineMarkers = (s) => String(s || '').replace(/(\*\*|__|\*)/g, '').trim();
+
       const isListOrSpecial = (s) => {
         if (!s) return false;
-        return /^([-*•–—]|(\d+\.)|[🌴🎉🛡️✍️💡❤️💙🎭🇵🇱🌾🤍👏🥇🥈🥉🏆📍])/.test(s);
+        // Uwaga: **pogrubienie** na początku linii NIE jest listą wypunktowaną (lista to "* " ze spacją)
+        return /^(([-•–—]\s?)|(\*\s)|(\d+\.)|[🌴🎉🛡️✍️💡❤️💙🎭🇵🇱🌾🤍👏🥇🥈🥉🏆📍📝🌍])/.test(s);
       };
 
       const endsWithSentenceEnd = (s) => {
-        return /[.!?…:;]$/.test(s) || /[.!?…]["”»]$/.test(s);
+        const clean = stripInlineMarkers(s);
+        return /[.!?…:;]$/.test(clean) || /[.!?…]["”»]$/.test(clean);
       };
 
       const hasUnclosedQuote = (lines) => {
@@ -2568,7 +2577,7 @@ document.addEventListener('DOMContentLoaded', () => {
           cur.push(line);
         } else {
           const prev = cur[cur.length - 1];
-          const startsLower = /^[a-ząćęłńóśźż]/.test(line);
+          const startsLower = /^[a-ząćęłńóśźż]/.test(stripInlineMarkers(line));
           const prevEndsSentence = endsWithSentenceEnd(prev);
           const quoteStillOpen = hasUnclosedQuote(cur);
 
@@ -2584,12 +2593,26 @@ document.addEventListener('DOMContentLoaded', () => {
         paragraphs.push(cur.join(' '));
       }
 
+      const renderInlineFormatting = (str) => {
+        // Bezpieczne escapowanie ewentualnych surowych znaków HTML przed wstawieniem <strong>/<em>
+        let html = str
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;');
+        // Pogrubienie Markdown: **tekst** lub __tekst__
+        html = html.replace(/\*\*([^*\n]+?(?:\*(?!\*)[^*\n]*?)*)\*\*/g, '<strong>$1</strong>');
+        html = html.replace(/__([^_\n]+?(?:_(?!_)[^_\n]*?)*)__/g, '<strong>$1</strong>');
+        // Kursywa Markdown: *tekst* (nie mylić z pustymi znakami)
+        html = html.replace(/(?<!\*)\*([^*\s][^*\n]*?[^*\s]|[^*\s])\*(?!\*)/g, '<em>$1</em>');
+        return html;
+      };
+
       return paragraphs
         .filter(p => p.trim().length > 0)
         .map(p => {
           const isList = isListOrSpecial(p);
           const cls = isList ? 'news-p news-p-list' : 'news-p';
-          return `<p class="${cls}">${bindPolishOrphans(p)}</p>`;
+          return `<p class="${cls}">${renderInlineFormatting(bindPolishOrphans(p))}</p>`;
         })
         .join('');
     }

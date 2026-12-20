@@ -29,7 +29,7 @@
       ]
     },
     "Opis": {
-      "type": "text",
+      "type": "richtext",
       "required": true
     },
     "Galeria": {
