@@ -6558,3 +6558,155 @@ body.is-scrolling * {
 
 
 
+
+
+/* ==========================================================================
+   SEKCJA ŚWIĄTECZNA (ŻYCZENIA BOŻONARODZENIOWE + SUBTELNY ŚNIEG)
+   ========================================================================== */
+.christmas-wishes-section {
+  position: relative;
+  overflow: hidden;
+  padding: 58px 0 64px;
+  background:
+    radial-gradient(circle at 50% 48%, rgba(248, 200, 48, 0.22) 0%, rgba(248, 200, 48, 0.05) 38%, transparent 68%),
+    radial-gradient(circle at 15% 20%, rgba(147, 197, 253, 0.14) 0%, transparent 45%),
+    radial-gradient(circle at 85% 80%, rgba(251, 191, 36, 0.14) 0%, transparent 45%),
+    linear-gradient(160deg, #0F1A4A 0%, #1B2B72 48%, #101D54 100%);
+  border-top: 2px solid rgba(248, 200, 48, 0.45);
+  border-bottom: 2px solid rgba(248, 200, 48, 0.45);
+}
+
+.christmas-wishes-inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.christmas-card-frame {
+  width: 100%;
+  max-width: 560px;
+  padding: 8px;
+  border-radius: 24px;
+  background: linear-gradient(135deg, rgba(248, 200, 48, 0.85) 0%, rgba(255, 255, 255, 0.92) 50%, rgba(216, 165, 20, 0.85) 100%);
+  box-shadow:
+    0 24px 55px rgba(5, 10, 35, 0.55),
+    0 0 42px rgba(248, 200, 48, 0.24);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .christmas-card-frame:hover {
+    transform: translateY(-4px);
+    box-shadow:
+      0 28px 64px rgba(5, 10, 35, 0.65),
+      0 0 56px rgba(248, 200, 48, 0.34);
+  }
+}
+
+.christmas-card-picture {
+  display: block;
+  width: 100%;
+  border-radius: 17px;
+  overflow: hidden;
+  background: #FFFDF7;
+}
+
+.christmas-card-img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Subtelne, płynne płatki śniegu (GPU) */
+.christmas-snow {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.christmas-snow .snowflake {
+  position: absolute;
+  top: -12%;
+  color: rgba(255, 255, 255, 0.82);
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.45);
+  user-select: none;
+  will-change: transform, opacity;
+  animation-name: snowfall-drift;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes snowfall-drift {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.85;
+  }
+  50% {
+    transform: translate3d(22px, 380px, 0) rotate(140deg);
+  }
+  90% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translate3d(-16px, 760px, 0) rotate(280deg);
+    opacity: 0;
+  }
+}
+
+.christmas-snow .snowflake:nth-child(1)  { left: 4%;  font-size: 1.05rem; animation-duration: 11s; animation-delay: -1s; }
+.christmas-snow .snowflake:nth-child(2)  { left: 10%; font-size: 0.85rem; animation-duration: 14s; animation-delay: -6s; opacity: 0.65; }
+.christmas-snow .snowflake:nth-child(3)  { left: 16%; font-size: 1.2rem;  animation-duration: 10s; animation-delay: -3s; }
+.christmas-snow .snowflake:nth-child(4)  { left: 22%; font-size: 0.9rem;  animation-duration: 13s; animation-delay: -9s; }
+.christmas-snow .snowflake:nth-child(5)  { left: 28%; font-size: 0.75rem; animation-duration: 15s; animation-delay: -2s; opacity: 0.6; }
+.christmas-snow .snowflake:nth-child(6)  { left: 34%; font-size: 1.1rem;  animation-duration: 12s; animation-delay: -7s; }
+.christmas-snow .snowflake:nth-child(7)  { left: 40%; font-size: 0.8rem;  animation-duration: 16s; animation-delay: -4s; opacity: 0.6; }
+.christmas-snow .snowflake:nth-child(8)  { left: 47%; font-size: 1.15rem; animation-duration: 11s; animation-delay: -8s; }
+.christmas-snow .snowflake:nth-child(9)  { left: 53%; font-size: 0.7rem;  animation-duration: 14s; animation-delay: -1s; opacity: 0.55; }
+.christmas-snow .snowflake:nth-child(10) { left: 59%; font-size: 1.0rem;  animation-duration: 12s; animation-delay: -5s; }
+.christmas-snow .snowflake:nth-child(11) { left: 65%; font-size: 0.85rem; animation-duration: 15s; animation-delay: -10s; }
+.christmas-snow .snowflake:nth-child(12) { left: 71%; font-size: 1.25rem; animation-duration: 10s; animation-delay: -2s; }
+.christmas-snow .snowflake:nth-child(13) { left: 77%; font-size: 0.75rem; animation-duration: 13s; animation-delay: -6s; opacity: 0.6; }
+.christmas-snow .snowflake:nth-child(14) { left: 83%; font-size: 1.05rem; animation-duration: 11s; animation-delay: -9s; }
+.christmas-snow .snowflake:nth-child(15) { left: 88%; font-size: 0.9rem;  animation-duration: 14s; animation-delay: -3s; }
+.christmas-snow .snowflake:nth-child(16) { left: 93%; font-size: 1.15rem; animation-duration: 12s; animation-delay: -7s; }
+.christmas-snow .snowflake:nth-child(17) { left: 19%; font-size: 0.65rem; animation-duration: 17s; animation-delay: -12s; opacity: 0.5; }
+.christmas-snow .snowflake:nth-child(18) { left: 80%; font-size: 0.75rem; animation-duration: 16s; animation-delay: -11s; opacity: 0.55; }
+
+@media (max-width: 768px) {
+  .christmas-wishes-section {
+    padding: 38px 0 44px;
+  }
+  .christmas-card-frame {
+    padding: 6px;
+    border-radius: 18px;
+  }
+  .christmas-card-picture {
+    border-radius: 13px;
+  }
+}
+
+/* Zgodność z WCAG 2.1 AA: zatrzymywanie animacji i tryby wysokiego kontrastu */
+html.stop-motion .christmas-snow .snowflake {
+  animation: none !important;
+  opacity: 0.35;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .christmas-snow .snowflake {
+    animation: none !important;
+    opacity: 0.35;
+  }
+}
+
+html.hc-black-yellow .christmas-snow,
+html.hc-black-white .christmas-snow,
+html.hc-yellow-black .christmas-snow {
+  display: none !important;
+}
