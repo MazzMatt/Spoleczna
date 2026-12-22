@@ -1,6 +1,60 @@
 {
   "data": [
     {
+      "id": 97,
+      "documentId": "zkp8gzfpzleokqzgp2mh5k1p",
+      "Tytul": "Świąteczna wyprawa na Olimp – historia, wiedza i odrobina słodyczy!",
+      "Data": "2026-12-21",
+      "Opis": "Podczas wyjątkowej, przedświątecznej lekcji historii uczniowie klasy 5 wyruszyli                       w niezwykłą podróż do starożytnej Grecji. Tym razem zamiast tradycyjnego sprawdzania wiedzy czekała na nich świąteczna karta pracy pełna historycznych wyzwań!\nNa trasie naszej wyprawy znalazły się:   greckie miasta-państwa – Ateny i Sparta oraz różnice w ich funkcjonowaniu;   greccy bogowie i herosi – rozpoznawanie postaci mitologicznych i ich atrybutów;   osiągnięcia starożytnych Greków – teatr, demokracja i igrzyska olimpijskie;   historyczne zagadki, zadania typu prawda czy fałsz oraz dopasowywanie pojęć;   praca z tekstem źródłowym i wyciąganie wniosków; 🌟 zadanie kreatywne, w którym uczniowie mogli wykazać się wyobraźnią i pomysłowością.\nNie zabrakło również chwili na refleksję – uczniowie zastanawiali się, jaki współczesny wynalazek podarowaliby starożytnym Grekom i dlaczego.\nA ponieważ święta coraz bliżej, zadbaliśmy także o przyjemniejszą stronę nauki! Uczniowie przynieśli słodkości, które umiliły wspólnie spędzony czas i dodały naszej wyprawie wyjątkowego, świątecznego klimatu.  \nTo była lekcja, podczas której historia połączyła się z zabawą, samodzielnym myśleniem, utrwalaniem wiadomości i wspólną radością.",
+      "createdAt": "2026-12-21T23:30:13.287Z",
+      "updatedAt": "2026-12-21T23:30:13.287Z",
+      "publishedAt": "2026-12-21T23:30:13.491Z",
+      "Zdjecie": {
+        "id": 1966,
+        "documentId": "fgmd5acbwx1lxgl8f6f3d0io",
+        "name": "20261221_112341.jpg",
+        "alternativeText": null,
+        "caption": null,
+        "focalPoint": null,
+        "width": 4313,
+        "height": 2604,
+        "formats": {
+          "thumbnail": {
+            "ext": ".jpg",
+            "url": "https://res.cloudinary.com/zpylz0ih/image/upload/v1797895745/thumbnail_20261221_112341_7b88341dd2.jpg",
+            "hash": "thumbnail_20261221_112341_7b88341dd2",
+            "mime": "image/jpeg",
+            "name": "thumbnail_20261221_112341.jpg",
+            "path": null,
+            "size": 11.76,
+            "width": 245,
+            "height": 148,
+            "sizeInBytes": 11763,
+            "provider_metadata": {
+              "public_id": "thumbnail_20261221_112341_7b88341dd2",
+              "resource_type": "image"
+            }
+          }
+        },
+        "hash": "20261221_112341_7b88341dd2",
+        "ext": ".jpg",
+        "mime": "image/jpeg",
+        "size": 3343.7,
+        "url": "https://res.cloudinary.com/zpylz0ih/image/upload/v1797895745/20261221_112341_7b88341dd2.jpg",
+        "previewUrl": null,
+        "provider": "cloudinary",
+        "provider_metadata": {
+          "public_id": "20261221_112341_7b88341dd2",
+          "resource_type": "image"
+        },
+        "createdAt": "2026-12-21T23:29:06.183Z",
+        "updatedAt": "2026-12-21T23:29:06.183Z",
+        "publishedAt": "2026-12-21T23:29:06.183Z"
+      },
+      "Galeria": null,
+      "Gazetka": null
+    },
+    {
       "id": 95,
       "documentId": "er02c0u6nzdplf6zcifprcbw",
       "Tytul": "Grudzień dla Szymona – szkoły razem dla zdrowia! 🌲❤️",
@@ -2426,9 +2480,9 @@
   "meta": {
     "pagination": {
       "page": 1,
-      "pageSize": 41,
+      "pageSize": 42,
       "pageCount": 1,
-      "total": 41
+      "total": 42
     }
   }
 }
