@@ -1,6 +1,130 @@
 {
   "data": [
     {
+      "id": 101,
+      "documentId": "tw8g7d001c41pjzqeqnmsfm2",
+      "Tytul": "„Gdzie podziały się święta?” – wyjątkowe spotkanie w świątecznej atmosferze 🎄",
+      "Data": "2026-12-23",
+      "Opis": "Dziś w naszej szkole odbyło się wyjątkowe przedstawienie teatralne pt. **„Gdzie podziały się święta?”**, przygotowane przez Szkolny Teatr „Arabeska”.\n\nSpektakl wprowadził wszystkich w refleksyjny, bożonarodzeniowy nastrój, przypominając o prawdziwym znaczeniu Świąt Bożego Narodzenia – bliskości, życzliwości, miłości i radości płynącej ze wspólnego bycia razem.\n\nPo przedstawieniu odbyło się wspólne kolędowanie oraz prezentacja kolęd i pieśni bożonarodzeniowych przygotowanych przez uczniów klas IV, V i VII. Był to piękny czas pełen muzyki, wzruszeń i świątecznej radości.\n\nKolejnym punktem spotkania było podsumowanie konkursu plastyczno-literackiego **„Przyjaźń”** oraz wręczenie nagród jego laureatom. Wszystkim uczestnikom serdecznie gratulujemy kreatywności, zaangażowania i pięknych prac!\n\nNa zakończenie uczniowie wraz z wychowawcami udali się do swoich klas na spotkania wigilijne, podczas których nie zabrakło serdecznych życzeń, rozmów i wspólnego świętowania.\n\nTo był wyjątkowy dzień, który przypomniał nam, że magia Świąt Bożego Narodzenia kryje się przede wszystkim w obecności drugiego człowieka, dobroci i wspólnie spędzonych chwilach.\n\n**Niech ta świąteczna atmosfera pozostanie z nami jak najdłużej!**",
+      "createdAt": "2026-12-23T17:46:36.701Z",
+      "updatedAt": "2026-12-23T17:46:36.701Z",
+      "publishedAt": "2026-12-23T17:46:36.804Z",
+      "Zdjecie": {
+        "id": 2019,
+        "documentId": "ktqvhjbv8dlumkas233ifhte",
+        "name": "IMG-20261222-WA0088.jpg",
+        "alternativeText": null,
+        "caption": null,
+        "focalPoint": null,
+        "width": 1600,
+        "height": 1200,
+        "formats": {
+          "thumbnail": {
+            "ext": ".jpg",
+            "url": "https://res.cloudinary.com/zpylz0ih/image/upload/v1798047905/thumbnail_IMG_20261222_WA_0088_1e8b18c713.jpg",
+            "hash": "thumbnail_IMG_20261222_WA_0088_1e8b18c713",
+            "mime": "image/jpeg",
+            "name": "thumbnail_IMG-20261222-WA0088.jpg",
+            "path": null,
+            "size": 9.86,
+            "width": 208,
+            "height": 156,
+            "sizeInBytes": 9855,
+            "provider_metadata": {
+              "public_id": "thumbnail_IMG_20261222_WA_0088_1e8b18c713",
+              "resource_type": "image"
+            }
+          }
+        },
+        "hash": "IMG_20261222_WA_0088_1e8b18c713",
+        "ext": ".jpg",
+        "mime": "image/jpeg",
+        "size": 187.93,
+        "url": "https://res.cloudinary.com/zpylz0ih/image/upload/v1798047905/IMG_20261222_WA_0088_1e8b18c713.jpg",
+        "previewUrl": null,
+        "provider": "cloudinary",
+        "provider_metadata": {
+          "public_id": "IMG_20261222_WA_0088_1e8b18c713",
+          "resource_type": "image"
+        },
+        "createdAt": "2026-12-23T17:45:05.947Z",
+        "updatedAt": "2026-12-23T17:45:05.947Z",
+        "publishedAt": "2026-12-23T17:45:05.947Z"
+      },
+      "Galeria": {
+        "id": 239,
+        "documentId": "sgntu4zy4u46ifrh16m68ex3",
+        "Tytul": "„Gdzie podziały się święta?”",
+        "Data": "2026-12-22",
+        "createdAt": "2026-12-23T17:44:33.789Z",
+        "updatedAt": "2026-12-23T17:44:33.789Z",
+        "publishedAt": "2026-12-23T17:44:34.091Z"
+      },
+      "Gazetka": null
+    },
+    {
+      "id": 99,
+      "documentId": "hwojbhyfy4tox9fj5lzjz6k6",
+      "Tytul": "Wigilia klasowa – chwile, które zostają w sercu!  ",
+      "Data": "2026-12-23",
+      "Opis": "Są takie dni w szkolnym kalendarzu, kiedy na chwilę zwalniamy, odkładamy podręczniki i po prostu jesteśmy razem.\nW naszej klasie 6 zapanowała dziś prawdziwie świąteczna atmosfera! Były serdeczne życzenia, wspólny stół, smakowite świąteczne przysmaki, uśmiechy i rozmowy, na które czasem w codziennym szkolnym pośpiechu brakuje czasu. \nNie zabrakło ciepła, życzliwości i tej wyjątkowej magii, która sprawia, że zwykłe chwile stają się niezwykłymi wspomnieniami.\nWesołych Świąt!  ",
+      "createdAt": "2026-12-23T17:39:16.902Z",
+      "updatedAt": "2026-12-23T17:39:16.902Z",
+      "publishedAt": "2026-12-23T17:39:17.022Z",
+      "Zdjecie": {
+        "id": 1971,
+        "documentId": "tlxsa39libpe7qgkfmlquew7",
+        "name": "20261222_115346.jpg",
+        "alternativeText": null,
+        "caption": null,
+        "focalPoint": null,
+        "width": 3469,
+        "height": 2604,
+        "formats": {
+          "thumbnail": {
+            "ext": ".jpg",
+            "url": "https://res.cloudinary.com/zpylz0ih/image/upload/v1798047539/thumbnail_20261222_115346_b9477940ae.jpg",
+            "hash": "thumbnail_20261222_115346_b9477940ae",
+            "mime": "image/jpeg",
+            "name": "thumbnail_20261222_115346.jpg",
+            "path": null,
+            "size": 10.24,
+            "width": 208,
+            "height": 156,
+            "sizeInBytes": 10236,
+            "provider_metadata": {
+              "public_id": "thumbnail_20261222_115346_b9477940ae",
+              "resource_type": "image"
+            }
+          }
+        },
+        "hash": "20261222_115346_b9477940ae",
+        "ext": ".jpg",
+        "mime": "image/jpeg",
+        "size": 2467.27,
+        "url": "https://res.cloudinary.com/zpylz0ih/image/upload/v1798047539/20261222_115346_b9477940ae.jpg",
+        "previewUrl": null,
+        "provider": "cloudinary",
+        "provider_metadata": {
+          "public_id": "20261222_115346_b9477940ae",
+          "resource_type": "image"
+        },
+        "createdAt": "2026-12-23T17:39:00.020Z",
+        "updatedAt": "2026-12-23T17:39:00.020Z",
+        "publishedAt": "2026-12-23T17:39:00.020Z"
+      },
+      "Galeria": {
+        "id": 237,
+        "documentId": "iy834pmyxrcb3xmgbebdkvgp",
+        "Tytul": "Wigilia w klasie 6",
+        "Data": "2026-12-22",
+        "createdAt": "2026-12-23T17:38:29.002Z",
+        "updatedAt": "2026-12-23T17:38:29.002Z",
+        "publishedAt": "2026-12-23T17:38:29.198Z"
+      },
+      "Gazetka": null
+    },
+    {
       "id": 97,
       "documentId": "zkp8gzfpzleokqzgp2mh5k1p",
       "Tytul": "Świąteczna wyprawa na Olimp – historia, wiedza i odrobina słodyczy!",
@@ -2480,9 +2604,9 @@
   "meta": {
     "pagination": {
       "page": 1,
-      "pageSize": 42,
+      "pageSize": 44,
       "pageCount": 1,
-      "total": 42
+      "total": 44
     }
   }
 }
